@@ -24,6 +24,7 @@
   --bg-page: #f6f8f7;
   --bg-surface: #ffffff;
   --bg-sidebar: #ffffff;
+  --bg-topbar: #ffffff;
   --bg-subtle: #f1f5f4;
 
   --table-header-bg: #14594b;
@@ -234,6 +235,7 @@ html[data-preset="dark-forest"] {
   --bg-page: #0b1311;
   --bg-surface: #121e1b;
   --bg-sidebar: #0e1815;
+  --bg-topbar: #121e1b;
   --bg-subtle: #182824;
   --border-color: #21342f;
   --border-strong: #2d463f;
@@ -254,6 +256,7 @@ html[data-preset="dark-slate"] {
   --bg-page: #0f172a;
   --bg-surface: #1e293b;
   --bg-sidebar: #131d33;
+  --bg-topbar: #1e293b;
   --bg-subtle: #273549;
   --border-color: #2d3c52;
   --border-strong: #3b4e6b;
@@ -273,6 +276,7 @@ html[data-preset="dark-ocean"] {
   --bg-page: #09131a;
   --bg-surface: #10202b;
   --bg-sidebar: #0c1922;
+  --bg-topbar: #10202b;
   --bg-subtle: #162b39;
   --border-color: #1f394a;
   --border-strong: #2b4c62;
@@ -293,6 +297,7 @@ html[data-preset="dark-charcoal"] {
   --bg-page: #121214;
   --bg-surface: #1c1c20;
   --bg-sidebar: #161619;
+  --bg-topbar: #1c1c20;
   --bg-subtle: #25252b;
   --border-color: #2d2d35;
   --border-strong: #3d3d47;
@@ -605,7 +610,7 @@ h1, h2, h3, h4, p { margin: 0; }
 /* Topbar */
 .topbar {
   height: var(--topbar-h);
-  background: var(--bg-surface);
+  background: var(--bg-topbar);
   border-bottom: var(--topbar-border-bottom);
   padding: 0 28px;
   display: flex;
@@ -1627,6 +1632,38 @@ h1, h2, h3, h4, p { margin: 0; }
   font-size: 11.5px;
   font-weight: 700;
   color: var(--text-secondary);
+}
+
+.studio-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.studio-reset-btn {
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.studio-reset-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--brand-primary);
+}
+
+.picker-group-title {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-top: 4px;
 }
 
 .preset-grid {

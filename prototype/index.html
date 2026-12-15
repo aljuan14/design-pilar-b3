@@ -1137,34 +1137,96 @@
       </div>
 
       <div class="studio-section">
-        <div class="studio-label">4. Custom Warna Manual</div>
+        <div class="studio-label-row">
+          <div class="studio-label">4. Custom Warna Manual</div>
+          <button type="button" class="studio-reset-btn" id="resetCustomBtn">Reset</button>
+        </div>
+
+        <div class="picker-group-title">Brand &amp; Aksen</div>
         <div class="picker-list">
           <label class="picker-row">
-            <span>Hijau Utama</span>
+            <span>Warna Utama</span>
             <span class="picker-input-wrap">
-              <code id="hexPrimary">#14594B</code>
-              <input type="color" id="pickPrimary" value="#14594b" />
+              <code data-hex="--brand-primary">#14594B</code>
+              <input type="color" data-var="--brand-primary" value="#14594b" />
             </span>
           </label>
           <label class="picker-row">
-            <span>Aksen Oranye</span>
+            <span>Aksen / Warning</span>
             <span class="picker-input-wrap">
-              <code id="hexAccent">#D97706</code>
-              <input type="color" id="pickAccent" value="#d97706" />
+              <code data-hex="--accent-color">#D97706</code>
+              <input type="color" data-var="--accent-color" value="#d97706" />
+            </span>
+          </label>
+        </div>
+
+        <div class="picker-group-title">Background &amp; Permukaan</div>
+        <div class="picker-list">
+          <label class="picker-row">
+            <span>Background Sidebar</span>
+            <span class="picker-input-wrap">
+              <code data-hex="--bg-sidebar">#FFFFFF</code>
+              <input type="color" data-var="--bg-sidebar" value="#ffffff" />
             </span>
           </label>
           <label class="picker-row">
-            <span>Background Halaman</span>
+            <span>Background Topbar</span>
             <span class="picker-input-wrap">
-              <code id="hexBg">#F6F8F7</code>
-              <input type="color" id="pickBg" value="#f6f8f7" />
+              <code data-hex="--bg-topbar">#FFFFFF</code>
+              <input type="color" data-var="--bg-topbar" value="#ffffff" />
             </span>
           </label>
+          <label class="picker-row">
+            <span>Background Utama</span>
+            <span class="picker-input-wrap">
+              <code data-hex="--bg-page">#F6F8F7</code>
+              <input type="color" data-var="--bg-page" value="#f6f8f7" />
+            </span>
+          </label>
+          <label class="picker-row">
+            <span>Background Card</span>
+            <span class="picker-input-wrap">
+              <code data-hex="--bg-surface">#FFFFFF</code>
+              <input type="color" data-var="--bg-surface" value="#ffffff" />
+            </span>
+          </label>
+        </div>
+
+        <div class="picker-group-title">Tabel, Teks &amp; Border</div>
+        <div class="picker-list">
           <label class="picker-row">
             <span>Header Tabel</span>
             <span class="picker-input-wrap">
-              <code id="hexTable">#14594B</code>
-              <input type="color" id="pickTable" value="#14594b" />
+              <code data-hex="--table-header-bg">#14594B</code>
+              <input type="color" data-var="--table-header-bg" value="#14594b" />
+            </span>
+          </label>
+          <label class="picker-row">
+            <span>Teks Header Tabel</span>
+            <span class="picker-input-wrap">
+              <code data-hex="--table-header-text">#FFFFFF</code>
+              <input type="color" data-var="--table-header-text" value="#ffffff" />
+            </span>
+          </label>
+          <label class="picker-row">
+            <span>Teks Utama</span>
+            <span class="picker-input-wrap">
+              <code data-hex="--text-primary">#111827</code>
+              <input type="color" data-var="--text-primary" value="#111827" />
+            </span>
+          </label>
+          <label class="picker-row">
+            <span>Teks Muted</span>
+            <span class="picker-input-wrap">
+              <code data-hex="--text-muted">#6B7280</code>
+              <input type="color" data-var="--text-muted" value="#6b7280" />
+            </span>
+          </label>
+          <label class="picker-row">
+            <span>Border &amp; Garis</span>
+            <span class="picker-input-wrap">
+              <code data-hex="--border-color">#E4E9E7</code>
+              <input type="color" data-var="--border-color" value="#e4e9e7" />
             </span>
           </label>
         </div>

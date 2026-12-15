@@ -145,36 +145,54 @@
   const studioToggle = document.getElementById('studioToggle');
   const studioPanel = document.getElementById('studioPanel');
   const studioClose = document.getElementById('studioClose');
+  const resetCustomBtn = document.getElementById('resetCustomBtn');
 
-  const pickPrimary = document.getElementById('pickPrimary');
-  const pickAccent = document.getElementById('pickAccent');
-  const pickBg = document.getElementById('pickBg');
-  const pickTable = document.getElementById('pickTable');
+  const colorPickers = Array.from(document.querySelectorAll('input[type="color"][data-var]'));
+  const CUSTOM_VARS = colorPickers.map((el) => el.dataset.var);
 
-  const hexPrimary = document.getElementById('hexPrimary');
-  const hexAccent = document.getElementById('hexAccent');
-  const hexBg = document.getElementById('hexBg');
-  const hexTable = document.getElementById('hexTable');
-
-  function setCustomVar(name, val) {
-    html.style.setProperty(name, val);
-  }
-
-  function clearCustomVars() {
-    ['--brand-primary', '--accent-color', '--bg-page', '--table-header-bg'].forEach((v) =>
-      html.style.removeProperty(v)
+  function toHexColor(raw) {
+    const val = (raw || '').trim();
+    if (/^#[0-9a-f]{6}$/i.test(val)) return val.toLowerCase();
+    if (/^#[0-9a-f]{3}$/i.test(val)) {
+      return (
+        '#' +
+        val
+          .slice(1)
+          .split('')
+          .map((c) => c + c)
+          .join('')
+          .toLowerCase()
+      );
+    }
+    const match = val.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/i);
+    if (!match) return '#000000';
+    return (
+      '#' +
+      [match[1], match[2], match[3]]
+        .map((n) => Number(n).toString(16).padStart(2, '0'))
+        .join('')
     );
   }
 
-  function syncPickerUI(cfg) {
-    pickPrimary.value = cfg.primary;
-    pickAccent.value = cfg.accent;
-    pickBg.value = cfg.bg;
-    pickTable.value = cfg.table;
-    hexPrimary.textContent = cfg.primary.toUpperCase();
-    hexAccent.textContent = cfg.accent.toUpperCase();
-    hexBg.textContent = cfg.bg.toUpperCase();
-    hexTable.textContent = cfg.table.toUpperCase();
+  function setCustomVar(name, val) {
+    html.style.setProperty(name, val);
+    const hexLabel = document.querySelector(`code[data-hex="${name}"]`);
+    if (hexLabel) hexLabel.textContent = val.toUpperCase();
+  }
+
+  function clearCustomVars() {
+    CUSTOM_VARS.forEach((v) => html.style.removeProperty(v));
+  }
+
+  function syncPickersFromComputed() {
+    const computed = getComputedStyle(html);
+    colorPickers.forEach((picker) => {
+      const varName = picker.dataset.var;
+      const hex = toHexColor(computed.getPropertyValue(varName));
+      picker.value = hex;
+      const hexLabel = document.querySelector(`code[data-hex="${varName}"]`);
+      if (hexLabel) hexLabel.textContent = hex.toUpperCase();
+    });
   }
 
   function setAccentMode(mode) {
@@ -190,10 +208,10 @@
     clearCustomVars();
     html.setAttribute('data-preset', presetKey);
     setAccentMode(cfg.accentMode);
-    syncPickerUI(cfg);
     document.querySelectorAll('[data-preset-pick]').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.presetPick === presetKey);
     });
+    syncPickersFromComputed();
   }
 
   studioToggle.addEventListener('click', () => {
@@ -214,42 +232,40 @@
     btn.addEventListener('click', () => setAccentMode(btn.dataset.accentPick));
   });
 
-  pickPrimary.addEventListener('input', (e) => {
-    setCustomVar('--brand-primary', e.target.value);
-    hexPrimary.textContent = e.target.value.toUpperCase();
+  colorPickers.forEach((picker) => {
+    picker.addEventListener('input', (e) => {
+      setCustomVar(picker.dataset.var, e.target.value);
+    });
   });
 
-  pickAccent.addEventListener('input', (e) => {
-    setCustomVar('--accent-color', e.target.value);
-    hexAccent.textContent = e.target.value.toUpperCase();
-  });
-
-  pickBg.addEventListener('input', (e) => {
-    setCustomVar('--bg-page', e.target.value);
-    hexBg.textContent = e.target.value.toUpperCase();
-  });
-
-  pickTable.addEventListener('input', (e) => {
-    setCustomVar('--table-header-bg', e.target.value);
-    hexTable.textContent = e.target.value.toUpperCase();
-  });
+  if (resetCustomBtn) {
+    resetCustomBtn.addEventListener('click', () => {
+      clearCustomVars();
+      syncPickersFromComputed();
+      showToast('Warna custom direset ke preset aktif');
+    });
+  }
 
   document.getElementById('copyHexBtn').addEventListener('click', async () => {
-    const summary = [
-      `PILAR Color Tokens (${html.getAttribute('data-preset')} / aksen: ${html.getAttribute('data-accent-mode')})`,
-      `Primary Green : ${hexPrimary.textContent}`,
-      `Accent Orange : ${hexAccent.textContent}`,
-      `Page Surface  : ${hexBg.textContent}`,
-      `Table Header  : ${hexTable.textContent}`
-    ].join('\n');
+    const lines = [
+      `PILAR Color Tokens (${html.getAttribute('data-preset')} / aksen: ${html.getAttribute('data-accent-mode')})`
+    ];
+    colorPickers.forEach((picker) => {
+      const label = picker.closest('.picker-row')?.querySelector('span')?.textContent || picker.dataset.var;
+      lines.push(`${label.padEnd(20, ' ')}: ${picker.value.toUpperCase()}`);
+    });
+    const summary = lines.join('\n');
 
     try {
       await navigator.clipboard.writeText(summary);
-      showToast('Kode HEX berhasil disalin untuk Figma!');
+      showToast('Semua kode HEX berhasil disalin untuk Figma!');
     } catch {
-      showToast(`Primary ${hexPrimary.textContent} · Accent ${hexAccent.textContent}`);
+      showToast('Kode HEX siap disalin dari panel Studio Warna');
     }
   });
+
+  // Sync initial color pickers on load
+  syncPickersFromComputed();
 
   document.getElementById('screenshotModeBtn').addEventListener('click', () => {
     studioPanel.classList.add('hidden');
