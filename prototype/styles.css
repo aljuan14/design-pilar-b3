@@ -412,9 +412,16 @@ h1, h2, h3, h4, p { margin: 0; }
 
 .company-card-top {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 6px;
+}
+
+.company-identity {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .company-name {
@@ -424,6 +431,18 @@ h1, h2, h3, h4, p { margin: 0; }
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.company-simpel {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+  line-height: 1.25;
+}
+
+.company-simpel strong {
+  color: var(--text-primary);
+  font-weight: 600;
 }
 
 .company-switcher-badge {
