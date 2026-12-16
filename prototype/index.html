@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="id" data-preset="klh-rapi" data-accent-mode="hemat">
+<html lang="id" data-theme="klh-rapi-locked">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PILAR — Pengelolaan B3 | Prototype UI/UX</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -1044,200 +1044,110 @@
     </div>
   </div>
 
-  <!-- FLOATING THEME & COLOR CUSTOMIZER -->
+  <!-- FLOATING DEVELOPER TOOLS (SCREENSHOT GALLERY + LOCKED PALETTE) -->
   <div class="theme-studio" id="themeStudio">
-    <button type="button" class="studio-fab" id="studioToggle" aria-expanded="false">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
-      <span>Atur Warna</span>
+    <button type="button" class="studio-fab studio-fab-screenshots" id="openScreenshotGallery">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+      <span>Galeri Screenshot</span>
+      <span class="fab-badge">7</span>
     </button>
 
-    <div class="studio-panel hidden" id="studioPanel" role="dialog" aria-label="Pengaturan Palet Warna">
+    <button type="button" class="studio-fab" id="studioToggle" aria-expanded="false">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      <span class="swatches" aria-hidden="true"><i style="background:#005952"></i><i style="background:#F97910"></i><i style="background:#147DEF"></i></span>
+      <span>Palet Terkunci</span>
+    </button>
+
+    <div class="studio-panel hidden" id="studioPanel" aria-label="Informasi Palet Warna Terkunci">
       <div class="studio-head">
         <div>
-          <div class="studio-title">Studio Warna PILAR</div>
-          <div class="studio-sub">Bandingkan &amp; sesuaikan sebelum dijadikan Figma</div>
+          <div class="studio-title">Design System KLH/BPLH v2.1</div>
+          <div class="studio-sub">Warna &amp; Font terkunci untuk handoff developer</div>
         </div>
         <button type="button" class="icon-btn sm" id="studioClose" aria-label="Tutup panel">&times;</button>
       </div>
 
-      <div class="studio-section">
-        <div class="studio-label">1. Preset Light Mode</div>
-        <div class="preset-grid">
-          <button type="button" class="preset-btn active" data-preset-pick="klh-rapi">
-            <span class="swatches"><i style="background:#14594B"></i><i style="background:#D97706"></i><i style="background:#F6F8F7"></i></span>
-            <span>KLH Rapi</span>
-          </button>
-          <button type="button" class="preset-btn" data-preset-pick="figma-asli">
-            <span class="swatches"><i style="background:#135547"></i><i style="background:#F28C28"></i><i style="background:#F7F9F8"></i></span>
-            <span>Mirip Figma</span>
-          </button>
-          <button type="button" class="preset-btn" data-preset-pick="emerald-slate">
-            <span class="swatches"><i style="background:#0F6D58"></i><i style="background:#EA580C"></i><i style="background:#F8FAFC"></i></span>
-            <span>Emerald Slate</span>
-          </button>
-          <button type="button" class="preset-btn" data-preset-pick="forest-sand">
-            <span class="swatches"><i style="background:#1B4D3E"></i><i style="background:#C27803"></i><i style="background:#FAF9F6"></i></span>
-            <span>Forest Sand</span>
-          </button>
-          <button type="button" class="preset-btn" data-preset-pick="sage-minimal">
-            <span class="swatches"><i style="background:#2D6A4F"></i><i style="background:#B45309"></i><i style="background:#F4F7F5"></i></span>
-            <span>Sage Minimal</span>
-          </button>
-          <button type="button" class="preset-btn" data-preset-pick="ocean-teal">
-            <span class="swatches"><i style="background:#0E5A6D"></i><i style="background:#D97706"></i><i style="background:#F4F8FA"></i></span>
-            <span>Ocean Teal</span>
-          </button>
-          <button type="button" class="preset-btn" data-preset-pick="navy-klasik">
-            <span class="swatches"><i style="background:#1E3A5F"></i><i style="background:#D97706"></i><i style="background:#F5F7FA"></i></span>
-            <span>Navy Klasik</span>
-          </button>
-          <button type="button" class="preset-btn" data-preset-pick="moss-olive">
-            <span class="swatches"><i style="background:#3F6212"></i><i style="background:#CA8A04"></i><i style="background:#F9FAF5"></i></span>
-            <span>Moss Olive</span>
-          </button>
-          <button type="button" class="preset-btn" data-preset-pick="mono-hijau">
-            <span class="swatches"><i style="background:#14594B"></i><i style="background:#0D9488"></i><i style="background:#F8FAFA"></i></span>
-            <span>Mono Hijau</span>
-          </button>
-          <button type="button" class="preset-btn" data-preset-pick="nordic-clean">
-            <span class="swatches"><i style="background:#1F2937"></i><i style="background:#0F766E"></i><i style="background:#F8FAFC"></i></span>
-            <span>Nordic Clean</span>
-          </button>
-        </div>
+      <div class="locked-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <span>Standar KLH/BPLH v2.1 · Terkunci</span>
       </div>
 
       <div class="studio-section">
-        <div class="studio-label">2. Preset Dark Mode</div>
-        <div class="preset-grid">
-          <button type="button" class="preset-btn" data-preset-pick="dark-forest">
-            <span class="swatches"><i style="background:#0B1311"></i><i style="background:#22A085"></i><i style="background:#F59E0B"></i></span>
-            <span>Dark Forest</span>
-          </button>
-          <button type="button" class="preset-btn" data-preset-pick="dark-slate">
-            <span class="swatches"><i style="background:#0F172A"></i><i style="background:#10B981"></i><i style="background:#FB923C"></i></span>
-            <span>Dark Slate</span>
-          </button>
-          <button type="button" class="preset-btn" data-preset-pick="dark-ocean">
-            <span class="swatches"><i style="background:#09131A"></i><i style="background:#14B8A6"></i><i style="background:#F59E0B"></i></span>
-            <span>Dark Ocean</span>
-          </button>
-          <button type="button" class="preset-btn" data-preset-pick="dark-charcoal">
-            <span class="swatches"><i style="background:#121214"></i><i style="background:#34D399"></i><i style="background:#FBBF24"></i></span>
-            <span>Dark Charcoal</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="studio-section">
-        <div class="studio-label">3. Intensitas Aksen Oranye</div>
-        <div class="seg-control">
-          <button type="button" class="seg-btn active" data-accent-pick="hemat">Hemat (Rapi)</button>
-          <button type="button" class="seg-btn" data-accent-pick="figma">Penuh (Figma)</button>
-        </div>
-      </div>
-
-      <div class="studio-section">
-        <div class="studio-label-row">
-          <div class="studio-label">4. Custom Warna Manual</div>
-          <button type="button" class="studio-reset-btn" id="resetCustomBtn">Reset</button>
-        </div>
-
-        <div class="picker-group-title">Brand &amp; Aksen</div>
-        <div class="picker-list">
-          <label class="picker-row">
-            <span>Warna Utama</span>
-            <span class="picker-input-wrap">
-              <code data-hex="--brand-primary">#14594B</code>
-              <input type="color" data-var="--brand-primary" value="#14594b" />
-            </span>
-          </label>
-          <label class="picker-row">
-            <span>Aksen / Warning</span>
-            <span class="picker-input-wrap">
-              <code data-hex="--accent-color">#D97706</code>
-              <input type="color" data-var="--accent-color" value="#d97706" />
-            </span>
-          </label>
-        </div>
-
-        <div class="picker-group-title">Background &amp; Permukaan</div>
-        <div class="picker-list">
-          <label class="picker-row">
-            <span>Background Sidebar</span>
-            <span class="picker-input-wrap">
-              <code data-hex="--bg-sidebar">#FFFFFF</code>
-              <input type="color" data-var="--bg-sidebar" value="#ffffff" />
-            </span>
-          </label>
-          <label class="picker-row">
-            <span>Background Topbar</span>
-            <span class="picker-input-wrap">
-              <code data-hex="--bg-topbar">#FFFFFF</code>
-              <input type="color" data-var="--bg-topbar" value="#ffffff" />
-            </span>
-          </label>
-          <label class="picker-row">
+        <div class="studio-label">Token Warna Resmi</div>
+        <div class="token-list">
+          <div class="token-row">
+            <span>Hijau KLH (Primer)</span>
+            <span class="token-val"><code>#005952</code><i class="token-swatch" style="background:#005952"></i></span>
+          </div>
+          <div class="token-row">
+            <span>Oranye KLH (Aksen)</span>
+            <span class="token-val"><code>#F97910</code><i class="token-swatch" style="background:#F97910"></i></span>
+          </div>
+          <div class="token-row">
+            <span>Biru KLH (Sekunder)</span>
+            <span class="token-val"><code>#147DEF</code><i class="token-swatch" style="background:#147DEF"></i></span>
+          </div>
+          <div class="token-row">
             <span>Background Utama</span>
-            <span class="picker-input-wrap">
-              <code data-hex="--bg-page">#F6F8F7</code>
-              <input type="color" data-var="--bg-page" value="#f6f8f7" />
-            </span>
-          </label>
-          <label class="picker-row">
+            <span class="token-val"><code>#F2F6F5</code><i class="token-swatch" style="background:#F2F6F5"></i></span>
+          </div>
+          <div class="token-row">
             <span>Background Card</span>
-            <span class="picker-input-wrap">
-              <code data-hex="--bg-surface">#FFFFFF</code>
-              <input type="color" data-var="--bg-surface" value="#ffffff" />
-            </span>
-          </label>
-        </div>
-
-        <div class="picker-group-title">Tabel, Teks &amp; Border</div>
-        <div class="picker-list">
-          <label class="picker-row">
-            <span>Header Tabel</span>
-            <span class="picker-input-wrap">
-              <code data-hex="--table-header-bg">#14594B</code>
-              <input type="color" data-var="--table-header-bg" value="#14594b" />
-            </span>
-          </label>
-          <label class="picker-row">
-            <span>Teks Header Tabel</span>
-            <span class="picker-input-wrap">
-              <code data-hex="--table-header-text">#FFFFFF</code>
-              <input type="color" data-var="--table-header-text" value="#ffffff" />
-            </span>
-          </label>
-          <label class="picker-row">
-            <span>Teks Utama</span>
-            <span class="picker-input-wrap">
-              <code data-hex="--text-primary">#111827</code>
-              <input type="color" data-var="--text-primary" value="#111827" />
-            </span>
-          </label>
-          <label class="picker-row">
-            <span>Teks Muted</span>
-            <span class="picker-input-wrap">
-              <code data-hex="--text-muted">#6B7280</code>
-              <input type="color" data-var="--text-muted" value="#6b7280" />
-            </span>
-          </label>
-          <label class="picker-row">
+            <span class="token-val"><code>#FFFFFF</code><i class="token-swatch" style="background:#FFFFFF"></i></span>
+          </div>
+          <div class="token-row">
+            <span>Teks Utama (Ink 900)</span>
+            <span class="token-val"><code>#10201D</code><i class="token-swatch" style="background:#10201D"></i></span>
+          </div>
+          <div class="token-row">
             <span>Border &amp; Garis</span>
-            <span class="picker-input-wrap">
-              <code data-hex="--border-color">#E4E9E7</code>
-              <input type="color" data-var="--border-color" value="#e4e9e7" />
-            </span>
-          </label>
+            <span class="token-val"><code>#E1E8E6</code><i class="token-swatch" style="background:#E1E8E6"></i></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="studio-section">
+        <div class="studio-label">Tipografi Resmi</div>
+        <div class="token-list">
+          <div class="token-row">
+            <span>Heading / Display</span>
+            <span class="token-val"><code>Plus Jakarta Sans</code></span>
+          </div>
+          <div class="token-row">
+            <span>Body / UI</span>
+            <span class="token-val"><code>Inter</code></span>
+          </div>
+          <div class="token-row">
+            <span>Monospace</span>
+            <span class="token-val"><code>JetBrains Mono</code></span>
+          </div>
         </div>
       </div>
 
       <div class="studio-footer">
-        <button type="button" class="btn btn-outline btn-sm" id="copyHexBtn">Copy Kode HEX</button>
-        <button type="button" class="btn btn-primary btn-sm" id="screenshotModeBtn">Mode Screenshot</button>
+        <button type="button" class="btn btn-outline btn-sm" id="copyHexBtn">Copy Token</button>
+        <button type="button" class="btn btn-primary btn-sm" id="screenshotModeBtn">Mode Bersih</button>
       </div>
     </div>
   </div>
+
+  <!-- SCREENSHOT GALLERY MODAL -->
+  <dialog class="screenshot-dialog" id="screenshotDialog" closedby="any" aria-labelledby="screenshotDialogTitle">
+    <div class="gallery-header">
+      <div>
+        <h1 class="gallery-title" id="screenshotDialogTitle">Screenshot Halaman PILAR (KLH/BPLH v2.1)</h1>
+        <p class="gallery-subtitle">7 halaman final terkunci dengan warna resmi <strong>#005952</strong>, <strong>#F97910</strong>, <strong>#147DEF</strong> &amp; font <strong>Plus Jakarta Sans / Inter</strong>.</p>
+      </div>
+      <div class="gallery-header-actions">
+        <form method="dialog">
+          <button type="submit" class="icon-btn" aria-label="Tutup galeri screenshot" autofocus>&times;</button>
+        </form>
+      </div>
+    </div>
+    <div class="gallery-body">
+      <div class="gallery-grid" id="screenshotGrid"></div>
+    </div>
+  </dialog>
 
   <!-- Toast feedback -->
   <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>

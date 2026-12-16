@@ -122,96 +122,43 @@
   }
 
   // ==========================================================
-  // THEME & COLOR STUDIO
+  // LOCKED PALETTE INFO & SCREENSHOT GALLERY
   // ==========================================================
-  const PRESET_VALUES = {
-    'klh-rapi': { primary: '#14594b', accent: '#d97706', bg: '#f6f8f7', table: '#14594b', accentMode: 'hemat' },
-    'figma-asli': { primary: '#135547', accent: '#f28c28', bg: '#f7f9f8', table: '#135547', accentMode: 'figma' },
-    'emerald-slate': { primary: '#0f6d58', accent: '#ea580c', bg: '#f8fafc', table: '#0f6d58', accentMode: 'hemat' },
-    'forest-sand': { primary: '#1b4d3e', accent: '#c27803', bg: '#faf9f6', table: '#1b4d3e', accentMode: 'hemat' },
-    'sage-minimal': { primary: '#2d6a4f', accent: '#b45309', bg: '#f4f7f5', table: '#2d6a4f', accentMode: 'hemat' },
-    'ocean-teal': { primary: '#0e5a6d', accent: '#d97706', bg: '#f4f8fa', table: '#0e5a6d', accentMode: 'hemat' },
-    'navy-klasik': { primary: '#1e3a5f', accent: '#d97706', bg: '#f5f7fa', table: '#1e3a5f', accentMode: 'hemat' },
-    'moss-olive': { primary: '#3f6212', accent: '#ca8a04', bg: '#f9faf5', table: '#3f6212', accentMode: 'hemat' },
-    'mono-hijau': { primary: '#14594b', accent: '#0d9488', bg: '#f8fafa', table: '#14594b', accentMode: 'hemat' },
-    'nordic-clean': { primary: '#1f2937', accent: '#0f766e', bg: '#f8fafc', table: '#1f2937', accentMode: 'hemat' },
-    'dark-forest': { primary: '#22a085', accent: '#f59e0b', bg: '#0b1311', table: '#153a32', accentMode: 'hemat' },
-    'dark-slate': { primary: '#10b981', accent: '#fb923c', bg: '#0f172a', table: '#163c35', accentMode: 'hemat' },
-    'dark-ocean': { primary: '#14b8a6', accent: '#f59e0b', bg: '#09131a', table: '#123a47', accentMode: 'hemat' },
-    'dark-charcoal': { primary: '#2eb886', accent: '#fbbf24', bg: '#121214', table: '#1c3830', accentMode: 'hemat' }
-  };
+  const LOCKED_TOKENS = [
+    ['Design System', 'KLH/BPLH v2.1 (Terkunci)'],
+    ['Hijau KLH (Primer)', '#005952'],
+    ['Hijau Hover (700)', '#00453F'],
+    ['Oranye KLH (Aksen)', '#F97910'],
+    ['Biru KLH (Sekunder)', '#147DEF'],
+    ['Background Utama', '#F2F6F5'],
+    ['Background Card', '#FFFFFF'],
+    ['Teks Utama (Ink)', '#10201D'],
+    ['Border & Garis', '#E1E8E6'],
+    ['Font Display', 'Plus Jakarta Sans'],
+    ['Font Body', 'Inter'],
+    ['Font Mono', 'JetBrains Mono']
+  ];
+
+  const SCREENSHOTS = [
+    { id: 'dasbor', num: '01', title: 'Dasbor', file: 'screenshots/01-dasbor.png' },
+    { id: 'perusahaan', num: '02', title: 'Perusahaan', file: 'screenshots/02-perusahaan.png' },
+    { id: 'kendaraan', num: '03', title: 'Kendaraan', file: 'screenshots/03-kendaraan.png' },
+    { id: 'pengangkutan', num: '04', title: 'Pengangkutan B3', file: 'screenshots/04-pengangkutan-b3.png' },
+    { id: 'produksi', num: '05', title: 'Produksi B3', file: 'screenshots/05-produksi-b3.png' },
+    { id: 'stok', num: '06', title: 'Stok B3', file: 'screenshots/06-stok-b3.png' },
+    { id: 'konsultasi', num: '07', title: 'Konsultasi', file: 'screenshots/07-konsultasi.png' }
+  ];
 
   const themeStudio = document.getElementById('themeStudio');
   const studioToggle = document.getElementById('studioToggle');
   const studioPanel = document.getElementById('studioPanel');
   const studioClose = document.getElementById('studioClose');
-  const resetCustomBtn = document.getElementById('resetCustomBtn');
+  const openScreenshotGallery = document.getElementById('openScreenshotGallery');
+  const screenshotDialog = document.getElementById('screenshotDialog');
+  const screenshotGrid = document.getElementById('screenshotGrid');
 
-  const colorPickers = Array.from(document.querySelectorAll('input[type="color"][data-var]'));
-  const CUSTOM_VARS = colorPickers.map((el) => el.dataset.var);
-
-  function toHexColor(raw) {
-    const val = (raw || '').trim();
-    if (/^#[0-9a-f]{6}$/i.test(val)) return val.toLowerCase();
-    if (/^#[0-9a-f]{3}$/i.test(val)) {
-      return (
-        '#' +
-        val
-          .slice(1)
-          .split('')
-          .map((c) => c + c)
-          .join('')
-          .toLowerCase()
-      );
-    }
-    const match = val.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/i);
-    if (!match) return '#000000';
-    return (
-      '#' +
-      [match[1], match[2], match[3]]
-        .map((n) => Number(n).toString(16).padStart(2, '0'))
-        .join('')
-    );
-  }
-
-  function setCustomVar(name, val) {
-    html.style.setProperty(name, val);
-    const hexLabel = document.querySelector(`code[data-hex="${name}"]`);
-    if (hexLabel) hexLabel.textContent = val.toUpperCase();
-  }
-
-  function clearCustomVars() {
-    CUSTOM_VARS.forEach((v) => html.style.removeProperty(v));
-  }
-
-  function syncPickersFromComputed() {
-    const computed = getComputedStyle(html);
-    colorPickers.forEach((picker) => {
-      const varName = picker.dataset.var;
-      const hex = toHexColor(computed.getPropertyValue(varName));
-      picker.value = hex;
-      const hexLabel = document.querySelector(`code[data-hex="${varName}"]`);
-      if (hexLabel) hexLabel.textContent = hex.toUpperCase();
-    });
-  }
-
-  function setAccentMode(mode) {
-    html.setAttribute('data-accent-mode', mode);
-    document.querySelectorAll('[data-accent-pick]').forEach((btn) => {
-      btn.classList.toggle('active', btn.dataset.accentPick === mode);
-    });
-  }
-
-  function applyPreset(presetKey) {
-    const cfg = PRESET_VALUES[presetKey];
-    if (!cfg) return;
-    clearCustomVars();
-    html.setAttribute('data-preset', presetKey);
-    setAccentMode(cfg.accentMode);
-    document.querySelectorAll('[data-preset-pick]').forEach((btn) => {
-      btn.classList.toggle('active', btn.dataset.presetPick === presetKey);
-    });
-    syncPickersFromComputed();
+  if (new URLSearchParams(window.location.search).get('capture') === '1') {
+    themeStudio.classList.add('hidden');
   }
 
   studioToggle.addEventListener('click', () => {
@@ -224,61 +171,87 @@
     studioToggle.setAttribute('aria-expanded', 'false');
   });
 
-  document.querySelectorAll('[data-preset-pick]').forEach((btn) => {
-    btn.addEventListener('click', () => applyPreset(btn.dataset.presetPick));
-  });
-
-  document.querySelectorAll('[data-accent-pick]').forEach((btn) => {
-    btn.addEventListener('click', () => setAccentMode(btn.dataset.accentPick));
-  });
-
-  colorPickers.forEach((picker) => {
-    picker.addEventListener('input', (e) => {
-      setCustomVar(picker.dataset.var, e.target.value);
-    });
-  });
-
-  if (resetCustomBtn) {
-    resetCustomBtn.addEventListener('click', () => {
-      clearCustomVars();
-      syncPickersFromComputed();
-      showToast('Warna custom direset ke preset aktif');
-    });
-  }
-
   document.getElementById('copyHexBtn').addEventListener('click', async () => {
-    const lines = [
-      `PILAR Color Tokens (${html.getAttribute('data-preset')} / aksen: ${html.getAttribute('data-accent-mode')})`
-    ];
-    colorPickers.forEach((picker) => {
-      const label = picker.closest('.picker-row')?.querySelector('span')?.textContent || picker.dataset.var;
-      lines.push(`${label.padEnd(20, ' ')}: ${picker.value.toUpperCase()}`);
+    const lines = ['PILAR Design Tokens (Design System KLH/BPLH v2.1 — Terkunci)'];
+    LOCKED_TOKENS.forEach(([label, val]) => {
+      lines.push(`${label.padEnd(20, ' ')}: ${val}`);
     });
     const summary = lines.join('\n');
 
     try {
       await navigator.clipboard.writeText(summary);
-      showToast('Semua kode HEX berhasil disalin untuk Figma!');
+      showToast('Token warna & font KLH/BPLH v2.1 berhasil disalin!');
     } catch {
-      showToast('Kode HEX siap disalin dari panel Studio Warna');
+      showToast('Token siap disalin dari panel Palet Terkunci');
     }
   });
-
-  // Sync initial color pickers on load
-  syncPickersFromComputed();
 
   document.getElementById('screenshotModeBtn').addEventListener('click', () => {
     studioPanel.classList.add('hidden');
     themeStudio.classList.add('hidden');
-    showToast('Mode Screenshot aktif — tekan Esc untuk memunculkan Studio Warna lagi');
+    showToast('Mode Bersih aktif — tekan Esc untuk menampilkan tombol lagi');
   });
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && themeStudio.classList.contains('hidden')) {
+    if (e.key === 'Escape' && !screenshotDialog.open && themeStudio.classList.contains('hidden')) {
       themeStudio.classList.remove('hidden');
-      showToast('Studio Warna ditampilkan kembali');
+      showToast('Tombol Galeri & Palet ditampilkan kembali');
     }
   });
+
+  // Render Screenshot Gallery Cards
+  if (screenshotGrid) {
+    screenshotGrid.innerHTML = SCREENSHOTS.map(
+      (shot) => `
+      <article class="shot-card">
+        <a class="shot-thumb-link" href="${shot.file}" target="_blank" rel="noopener" title="Buka gambar penuh ${shot.title}">
+          <span class="shot-index">${shot.num}</span>
+          <img src="${shot.file}" alt="Screenshot halaman ${shot.title} — PILAR KLH Rapi" loading="lazy" />
+        </a>
+        <div class="shot-meta">
+          <div>
+            <div class="shot-title">${shot.title}</div>
+            <div class="shot-file">${shot.file.replace('screenshots/', '')}</div>
+          </div>
+          <div class="shot-actions">
+            <a class="btn btn-primary btn-sm" href="${shot.file}" download="${shot.file.replace('screenshots/', '')}">Download PNG</a>
+            <a class="btn btn-outline btn-sm" href="${shot.file}" target="_blank" rel="noopener">Lihat Penuh</a>
+            <button type="button" class="btn btn-outline btn-sm" data-jump-page="${shot.id}">Buka</button>
+          </div>
+        </div>
+      </article>`
+    ).join('');
+
+    screenshotGrid.addEventListener('click', (e) => {
+      const jumpBtn = e.target.closest('[data-jump-page]');
+      if (!jumpBtn) return;
+      navigateTo(jumpBtn.dataset.jumpPage);
+      screenshotDialog.close();
+    });
+  }
+
+  openScreenshotGallery.addEventListener('click', () => {
+    studioPanel.classList.add('hidden');
+    studioToggle.setAttribute('aria-expanded', 'false');
+    screenshotDialog.showModal();
+  });
+
+  // Fallback for browsers without native <dialog closedby="any"> support
+  if (!('closedBy' in HTMLDialogElement.prototype) && screenshotDialog) {
+    const isOutside = (e, dialog) => {
+      const r = dialog.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    let pressedOutside = false;
+    screenshotDialog.addEventListener('pointerdown', (e) => {
+      pressedOutside = isOutside(e, screenshotDialog);
+    });
+    screenshotDialog.addEventListener('pointerup', (e) => {
+      if (pressedOutside && isOutside(e, screenshotDialog)) {
+        screenshotDialog.close();
+      }
+    });
+  }
 
   // Initial route from hash
   const initialHash = window.location.hash.replace('#', '');
